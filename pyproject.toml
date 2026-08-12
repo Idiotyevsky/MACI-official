@@ -22,7 +22,8 @@ dependencies = [
 
 [project.optional-dependencies]
 data = ["datasets>=2.18"]
-dev = ["pytest>=8.0", "ruff>=0.5"]
+judge = ["openai>=1.30"]
+dev = ["ruff>=0.5"]
 
 [project.scripts]
 maci = "maci.cli:main"
@@ -34,6 +35,3 @@ include = ["maci*"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

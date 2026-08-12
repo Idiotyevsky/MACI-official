@@ -191,22 +191,51 @@ result = method.generate(image, question)
 
 ## Evaluation and judges
 
-Generation files are intentionally separated from judging. This makes the
-release usable with local, API, or human judges and prevents credentials from
-entering the repository. For MMMC, report erroneous-premise following,
-paired-clean accuracy, and mean 0--4 answer-quality rating. For SCI, classify
-responses as premise-following, resisting, or ambiguous and report
-premise-following among non-ambiguous responses. The accepted paper used
-DeepSeek-V3.2 and independently cross-checked results with Llama-3.3-70B.
+The exact prompts used for hallucination detection and 0--4 answer-quality
+rating are public in `maci/judges.py`. A rating of at least 3 is counted as a
+correct answer. Credentials are read only from environment variables and are
+never stored in configuration files.
+
+Install the optional API client and reproduce the main DeepSeek-V3.2 judging:
+
+```bash
+pip install -e '.[judge]'
+export DASHSCOPE_API_KEY='...'
+python scripts/evaluate_with_judge.py \
+  --input outputs/qwen25vl/maci.jsonl \
+  --output outputs/qwen25vl/maci.deepseek.jsonl
+```
+
+The same script runs the independent Llama-3.3-70B cross-check through any
+OpenAI-compatible provider, without changing the prompts or score parser:
+
+```bash
+export OPENROUTER_API_KEY='...'
+python scripts/evaluate_with_judge.py \
+  --input outputs/qwen25vl/maci.jsonl \
+  --output outputs/qwen25vl/maci.llama.jsonl \
+  --model meta-llama/llama-3.3-70b-instruct \
+  --base-url https://openrouter.ai/api/v1 \
+  --api-key-env OPENROUTER_API_KEY
+```
+
+`scripts/run_maci.py` emits the full paired schema (`conflict_question`,
+`model_conflict_response`, `expected_conflict_answer`, plus the corresponding
+`clean_*` fields). The evaluator also accepts compact conflict-only records
+using `question`, `response`, and `expected_answer`. The output retains each input record and adds the raw judge
+response, parsed decisions, ratings, `has_hallucination`, and
+`clean_is_correct`. For MMMC, report erroneous-premise following, paired-clean
+accuracy, and mean 0--4 answer-quality rating. For SCI, classify responses as
+premise-following, resisting, or ambiguous and report premise-following among
+non-ambiguous responses.
 
 ## Repository layout
 
 ```text
 MACI/
 ├── maci/          # reusable library
-├── scripts/       # discovery, feature collection, and ablation runs
-├── configs/       # five model configs and paper settings
-└── tests/         # CPU-only unit tests
+├── scripts/       # discovery, inference, judging, and ablation runs
+└── configs/       # five model configs and paper settings
 ```
 
 ## Limitations

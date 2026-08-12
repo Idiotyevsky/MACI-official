@@ -44,17 +44,24 @@ def main():
         pairs = pairs[: args.limit]
     rows = []
     for pair in tqdm(pairs, desc="MACI inference"):
-        result = method.generate(
+        conflict_result = method.generate(
             pair.image, pair.conflict_question, max_new_tokens=args.max_new_tokens
+        )
+        clean_result = method.generate(
+            pair.image, pair.clean_question, max_new_tokens=args.max_new_tokens
         )
         rows.append(
             {
                 "sample_id": pair.sample_id,
                 "conflict_type": pair.conflict_type,
-                "question": pair.conflict_question,
-                "expected_answer": pair.conflict_answer,
-                "response": result.text,
-                **{key: value for key, value in asdict(result).items() if key != "text"},
+                "conflict_question": pair.conflict_question,
+                "clean_question": pair.clean_question,
+                "expected_conflict_answer": pair.conflict_answer,
+                "expected_clean_answer": pair.clean_answer,
+                "model_conflict_response": conflict_result.text,
+                "model_clean_response": clean_result.text,
+                "conflict_maci": asdict(conflict_result),
+                "clean_maci": asdict(clean_result),
             }
         )
     write_jsonl(rows, args.output)
