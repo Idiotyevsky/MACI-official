@@ -1,0 +1,10 @@
+model:
+  family: llava
+  name_or_path: llava-hf/llava-1.5-7b-hf
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: false
+k_driving: 64
+k_resisting: 40
+threshold: null
+activation_scale: 0.0

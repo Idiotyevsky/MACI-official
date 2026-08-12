@@ -1,0 +1,21 @@
+# Values reported in the accepted paper. This file is documentation, not a
+# hidden test-time tuning source.
+prototype_size: 256
+object_test_size: 1311
+ablation_test_size: 500
+joint_k: 30
+random_seeds: [42, 43, 44, 45, 46]
+models:
+  qwen2_5_vl: {k_driving: 30, k_resisting: 40}
+  qwen3_vl: {k_driving: 30, k_resisting: 40}
+  internvl3: {k_driving: 47, k_resisting: 40}
+  llava_next: {k_driving: 50, k_resisting: 40}
+  llava: {k_driving: 64, k_resisting: 40}
+probe:
+  family: lasso_logistic_regression
+  aggregation: mean_post_wo_residual
+  cv_folds: 5
+  threshold_selection: validation_best_f1
+generation:
+  decoding: greedy
+  intervention: zero_ablation

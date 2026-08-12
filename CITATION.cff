@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use MACI, please cite the accepted paper."
+title: "Causal Evidence for Attention Head Imbalance in Modality Conflict Hallucination"
+type: article
+authors:
+  - family-names: Jiang
+    given-names: Jinrui
+  - family-names: Wu
+    given-names: Zhangtai
+  - family-names: Wu
+    given-names: Zhen
+  - family-names: Dai
+    given-names: Xinyu
+year: 2026

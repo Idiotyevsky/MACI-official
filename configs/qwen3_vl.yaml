@@ -1,0 +1,10 @@
+model:
+  family: qwen3_vl
+  name_or_path: Qwen/Qwen3-VL-8B-Instruct
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: false
+k_driving: 30
+k_resisting: 40
+threshold: null
+activation_scale: 0.0

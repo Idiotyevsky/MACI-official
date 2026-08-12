@@ -1,0 +1,10 @@
+model:
+  family: internvl3
+  name_or_path: OpenGVLab/InternVL3-8B
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: true
+k_driving: 47
+k_resisting: 40
+threshold: null
+activation_scale: 0.0
