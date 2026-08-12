@@ -19,11 +19,23 @@ def main():
     parser.add_argument("--limit", type=int, default=256)
     args = parser.parse_args()
 
+    pairs = list(pairs_from_jsonl(args.pairs, args.image_root))[: args.limit]
+    for pair in pairs:
+        if not pair.hallucinated_target or not pair.factual_target:
+            raise ValueError(
+                f"Prototype {pair.sample_id!r} is missing hallucinated_target or "
+                "factual_target. These causal targets must be supplied separately "
+                "from conflict_answer and clean_answer, which are evaluation references."
+            )
+
     adapter = load_adapter(args.model_family, args.model)
     prototypes = []
-    for pair in list(pairs_from_jsonl(args.pairs, args.image_root))[: args.limit]:
+    for pair in pairs:
         shared, hall_id, fact_id = divergence_token_ids(
-            adapter.processor.tokenizer, "", pair.conflict_answer, pair.clean_answer
+            adapter.processor.tokenizer,
+            "",
+            pair.hallucinated_target,
+            pair.factual_target,
         )
         prototypes.append(
             PrototypePair(

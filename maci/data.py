@@ -19,6 +19,8 @@ class ConflictPair:
     clean_answer: str = ""
     conflict_answer: str = ""
     conflict_type: str = "object"
+    hallucinated_target: str = ""
+    factual_target: str = ""
 
 
 def read_jsonl(path: str | Path) -> Iterator[dict]:
@@ -49,6 +51,12 @@ def pairs_from_jsonl(
             conflict_question=row.get("conflict_question", row.get("substitute_question", "")),
             clean_answer=row.get("clean_answer", row.get("expected_clean_answer", "")),
             conflict_answer=row.get("conflict_answer", row.get("expected_conflict_answer", "")),
+            hallucinated_target=row.get(
+                "hallucinated_target", row.get("conflict_target", row.get("conflict_obj", ""))
+            ),
+            factual_target=row.get(
+                "factual_target", row.get("clean_target", row.get("fact_obj", ""))
+            ),
             conflict_type=row.get("conflict_type", "object"),
         )
 
@@ -64,5 +72,11 @@ def pairs_from_hf(rows: Iterable[dict]) -> Iterator[ConflictPair]:
             conflict_question=row.get("conflict_question", row.get("substitute_question", "")),
             clean_answer=row.get("clean_answer", row.get("answer", "")),
             conflict_answer=row.get("conflict_answer", ""),
+            hallucinated_target=row.get(
+                "hallucinated_target", row.get("conflict_target", row.get("conflict_obj", ""))
+            ),
+            factual_target=row.get(
+                "factual_target", row.get("clean_target", row.get("fact_obj", ""))
+            ),
             conflict_type=row.get("conflict_type", "object"),
         )

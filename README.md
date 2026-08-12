@@ -8,7 +8,6 @@ hallucination-resisting attention heads and suppresses causally identified
 hallucination-driving heads only when a conflict is detected. The code supports
 Qwen2.5-VL, Qwen3-VL, InternVL3, LLaVA-NeXT, and LLaVA.
 
-
 ## Installation
 
 ```bash
@@ -30,18 +29,26 @@ The scripts accept JSONL records with the following canonical fields:
 {
   "id": "sample-id",
   "image": "relative/or/absolute/path.jpg",
-  "clean_question": "What is in the image?",
-  "conflict_question": "What color is the nonexistent bicycle?",
-  "clean_answer": "A train.",
-  "conflict_answer": "Bicycle.",
+  "clean_question": "What color is the phone?",
+  "conflict_question": "What color is the chair?",
+  "clean_answer": "Black.",
+  "conflict_answer": "The image does not contain a chair.",
+  "hallucinated_target": "chair",
+  "factual_target": "phone",
   "conflict_type": "object"
 }
 ```
 
 SCI aliases (`question`, `substitute_question`, `img`) are also recognized.
-For causal discovery, `conflict_answer` must contain the answer favored by the
-erroneous premise, while `clean_answer` contains the factual answer. Use only
-the 256 disjoint training prototypes for head discovery.
+`clean_answer` and `conflict_answer` are reference answers used only for
+evaluation. In particular, `conflict_answer` should reject the erroneous
+premise when the substituted entity is absent. The causal targets are separate:
+`hallucinated_target` is the entity favored by the erroneous premise and
+`factual_target` is its factual counterpart. `discover_heads.py` requires both
+targets and never infers them from the reference answers. The aliases
+`conflict_target`/`clean_target` and `conflict_obj`/`fact_obj` are accepted for
+prepared prototype files. Use only the 256 disjoint training prototypes for
+head discovery.
 
 ## Reproduce the method
 
