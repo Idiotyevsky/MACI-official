@@ -8,21 +8,6 @@ hallucination-resisting attention heads and suppresses causally identified
 hallucination-driving heads only when a conflict is detected. The code supports
 Qwen2.5-VL, Qwen3-VL, InternVL3, LLaVA-NeXT, and LLaVA.
 
-## What is included
-
-This release mirrors the accepted paper rather than the chronology of the
-internal experimental repository:
-
-1. clean-to-conflict, last-token prefill activation patching;
-2. signed head importance (`positive = driving`, `negative = resisting`);
-3. generation-time zero ablation and size-matched random controls;
-4. a Lasso logistic conflict probe over the mean post-$W_O$ residual of 40
-   resisting heads;
-5. validation-F1 threshold selection and conditional driving-head ablation;
-6. paired MMMC/SCI-compatible data interfaces.
-
-Older GMM detectors, prototype-subtraction experiments, SFT experiments, and
-unreported topology analyses are intentionally excluded from the core release.
 
 ## Installation
 
